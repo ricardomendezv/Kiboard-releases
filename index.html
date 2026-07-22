@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiBoard — Tu teléfono, botonera inteligente para tu PC</title>
+<meta name="description" content="Descarga KiBoard para Windows y convierte tu teléfono en una botonera que cambia sola según la app que uses.">
+<style>
+  :root{
+    --paper:#F7F2E9; --tile:#FFFDF9; --border:#E7DCC8;
+    --ink:#2A2622; --ink-soft:#8A8178; --accent:#B22420; --on-accent:#FDF6EE;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#141210; --tile:#211E1A; --border:#332E27;
+           --ink:#EDE6DB; --ink-soft:#988F82; --accent:#E0564E; --on-accent:#1A0E0D; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       display:flex;flex-direction:column;align-items:center;padding:40px 20px 60px}
+  .logo{font-size:56px;font-weight:800;letter-spacing:-1px;margin:0}
+  .logo span{color:var(--accent)}
+  h1{font-size:26px;font-weight:700;margin:18px 0 6px;text-align:center}
+  p.lead{color:var(--ink-soft);margin:0 0 28px;text-align:center;max-width:560px}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);
+       color:var(--on-accent);text-decoration:none;font-weight:700;font-size:17px;
+       padding:16px 30px;border-radius:16px;border:none;cursor:pointer}
+  .btn:hover{filter:brightness(1.08)}
+  .hint{margin-top:12px;font-size:13px;color:var(--ink-soft)}
+  /* Aviso solo para quien abre esto DESDE el teléfono: el .exe no le sirve ahí. */
+  .on-phone{display:none;background:var(--tile);border:1px solid var(--border);
+            border-radius:16px;padding:16px 18px;margin:0 0 26px;max-width:560px;text-align:center}
+  .on-phone b{color:var(--accent)}
+  .steps{display:grid;gap:14px;margin:44px 0 0;max-width:560px;width:100%}
+  .step{background:var(--tile);border:1px solid var(--border);border-radius:18px;
+        padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);
+       color:var(--on-accent);font-weight:700;display:grid;place-items:center;font-size:15px}
+  .step h3{margin:2px 0 3px;font-size:16px}
+  .step p{margin:0;color:var(--ink-soft);font-size:14px}
+  footer{margin-top:48px;font-size:13px;color:var(--ink-soft);text-align:center}
+  footer a{color:var(--ink-soft)}
+</style>
+</head>
+<body>
+  <p class="logo">Ki<span>board</span></p>
+  <h1>Tu teléfono, botonera inteligente para tu PC</h1>
+  <p class="lead">Los botones cambian solos según la app que estés usando. Gratis y de código abierto.</p>
+
+  <div class="on-phone" id="onPhone">
+    Estás en el teléfono. El programa se instala <b>en tu PC</b> —
+    abre <b>kiboard.app</b> ahí, o descárgalo igual y pásalo al computador.
+  </div>
+
+  <a class="btn" id="dl" href="https://github.com/ricardomendezv/Kiboard-releases/releases/latest">
+    ⬇ Descargar para Windows
+  </a>
+  <p class="hint">Windows 10/11 · Instalación en un clic · Se actualiza solo</p>
+
+  <div class="steps">
+    <div class="step"><div class="num">1</div>
+      <div><h3>Instala KiBoard en tu PC</h3>
+      <p>Descarga el instalador de arriba y ábrelo. Aparecerá un código QR.</p></div></div>
+    <div class="step"><div class="num">2</div>
+      <div><h3>Instala la app en tu teléfono</h3>
+      <p>Android 7 o superior. Conecta el teléfono a la misma red Wi-Fi que el PC.</p></div></div>
+    <div class="step"><div class="num">3</div>
+      <div><h3>Escanea el QR</h3>
+      <p>Listo. La botonera cambia sola según la app que uses en el computador.</p></div></div>
+  </div>
+
+  <footer>
+    <a href="https://github.com/ricardomendezv/Kiboard-releases/releases">Todas las versiones</a> ·
+    <a href="privacy.html">Privacidad</a> ·
+    <a href="https://ko-fi.com/kiboard">Invítame un café</a>
+  </footer>
+
+<script>
+  // Quien llega desde el teléfono (que es justo el caso: toca el enlace DENTRO de la app)
+  // necesita saber que el .exe va en el PC, no aquí. El userAgent solo no basta (los navegadores
+  // lo falsean); se refuerza con puntero táctil + pantalla estrecha.
+  var ua = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches
+              && window.innerWidth < 900;
+  if (ua || touch) document.getElementById('onPhone').style.display = 'block';
+</script>
+</body>
+</html>
